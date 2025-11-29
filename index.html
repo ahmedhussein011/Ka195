@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KA 195 Seniors - Kasr Alainy Medical Students</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #1a5276;
+            --secondary: #2980b9;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header {
+            background: linear-gradient(rgba(26, 82, 118, 0.9), rgba(26, 82, 118, 0.9)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .medical-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        
+        .header-text h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .platforms-section {
+            grid-column: 1 / -1;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .social-button {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .social-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary);
+        }
+        
+        .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: white;
+        }
+        
+        .instagram .icon {
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        
+        .facebook .icon {
+            background: #3b5998;
+        }
+        
+        .whatsapp .icon {
+            background: #25D366;
+        }
+        
+        .button-text {
+            text-align: left;
+            flex-grow: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .platform-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .info-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .info-section h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-section h3 i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .info-section ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .info-section li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eaeaea;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-section li:last-child {
+            border-bottom: none;
+        }
+        
+        .info-section li i {
+            margin-right: 10px;
+            color: var(--secondary);
+            width: 20px;
+            text-align: center;
+        }
+        
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .quick-link {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quick-link:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .quick-link i {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .caduceus {
+            font-size: 1.5rem;
+            color: var(--light);
+            margin: 0 5px;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="medical-badge">5th Year Medical Students</div>
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-stethoscope pulse"></i>
+                </div>
+                <div class="header-text">
+                    <h1>KA 195 Seniors</h1>
+                    <p>Kasr Alainy, Faculty of Medicine, Cairo University</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="platforms-section">
+                <h2 class="section-title"><i class="fas fa-share-alt"></i> Our Platforms</h2>
+                <div class="buttons-container">
+                    <a href="https://www.instagram.com/ka195.2026" class="social-button instagram" target="_blank">
+                        <div class="icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="button-text">
+                            <div class="platform-name">Instagram</div>
+                            <div class="platform-desc">Follow for updates, study tips, and campus life</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                    
+                    <a href="https://www.facebook.com/profile.php?id=61575520302572" class="social-button facebook" target="_blank">
+                        <div class="icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div class="button-text">
+                            <div class="platform-name">Facebook</div>
+                            <div class="platform-desc">Join our community for discussions and events</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                    
+                    <a href="https://chat.whatsapp.com/Hg7gUmggN6tHdvAl30jxVw" class="social-button whatsapp" target="_blank">
+                        <div class="icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="button-text">
+                            <div class="platform-name">WhatsApp Group</div>
+                            <div class="platform-desc">Real-time communication for urgent updates</div>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3><i class="fas fa-info-circle"></i> Important Information</h3>
+                <ul>
+                    <li><i class="fas fa-calendar-alt"></i> Next Exam: Internal Medicine - June 15</li>
+                    <li><i class="fas fa-book-medical"></i> Clinical Rotations: Surgery Department</li>
+                    <li><i class="fas fa-user-md"></i> Faculty Advisor: Dr. Ahmed Hassan</li>
+                    <li><i class="fas fa-clock"></i> Study Group: Every Thursday, 4 PM</li>
+                </ul>
+                
+                <div class="quick-links">
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-file-medical"></i>
+                        <div>Study Materials</div>
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>Schedule</div>
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-users"></i>
+                        <div>Classmates</div>
+                    </a>
+                    <a href="#" class="quick-link">
+                        <i class="fas fa-question-circle"></i>
+                        <div>FAQs</div>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h3><i class="fas fa-bullhorn"></i> Announcements</h3>
+                <ul>
+                    <li><i class="fas fa-exclamation-circle"></i> New clinical guidelines uploaded</li>
+                    <li><i class="fas fa-star"></i> OSCE practice sessions starting next week</li>
+                    <li><i class="fas fa-hand-holding-heart"></i> Blood donation drive on campus - June 20</li>
+                    <li><i class="fas fa-graduation-cap"></i> Guest lecture: Cardiology Advances - June 25</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>KA 195 Seniors</p>
+            <p>
+                <span class="caduceus">⚕</span> 
+                Faculty of Medicine, Cairo University 
+                <span class="caduceus">⚕</span>
+            </p>
+            <p>Contact: ka195.seniors@kasralainy.edu.eg</p>
+        </div>
+    </div>
+
+    <script>
+        // Add subtle animation to buttons on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.social-button');
+            buttons.forEach((button, index) => {
+                setTimeout(() => {
+                    button.style.opacity = '1';
+                    button.style.transform = 'translateY(0)';
+                }, 200 * index);
+            });
+            
+            // Set initial state for animation
+            buttons.forEach(button => {
+                button.style.opacity = '0';
+                button.style.transform = 'translateY(20px)';
+                button.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+        });
+    </script>
+</body>
+</html>
